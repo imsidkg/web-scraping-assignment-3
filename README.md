@@ -1,6 +1,14 @@
 # Web Scraper
 
-This is a TypeScript-based web scraper built using Playwright, designed to extract product details from Amazon and Walmart based on a list of supplied SKUs.
+This is a robust, TypeScript-based web scraper built using Playwright (via `patchright`), designed to extract product details from Amazon and Walmart concurrently.
+
+## Features
+
+- **Concurrent Execution:** Utilizes a custom worker-pool pattern to scrape multiple SKUs simultaneously.
+- **Bot Bypass Mechanisms:** Employs advanced human-behavior simulations (Bézier curve mouse movements, variable typing delays, scroll jitter) and fully automated clean Chrome persistent contexts to bypass protections like PerimeterX and Amazon CAPTCHAs.
+- **Automated Management:** Spawns and manages its own isolated browser instances on separate debugging ports, requiring zero manual browser setup.
+- **Fail-safes:** Includes auto-retry logic (`withRetry`) and fallback data extraction methods (JSON-LD, Next.js raw data) for maximum resilience.
+- **Unit Tested:** Contains unit tests powered by Vitest to ensure logic stability without network overhead.
 
 ## Requirements
 
@@ -21,15 +29,7 @@ This is a TypeScript-based web scraper built using Playwright, designed to extra
 
 ## Usage
 
-1. **Start Google Chrome in debugging mode.** The scraper connects to an existing, physical browser profile to avoid bot detection. Before running the script, carefully run this command in your terminal:
-
-   ```bash
-   google-chrome --remote-debugging-port=9222 --user-data-dir=/tmp/chrome-debug
-   ```
-
-   _(Note: Keep this terminal process running and wait for the browser window to open)._
-
-2. Ensure your `skus.json` file is present in the root directory with the format:
+1. **Configure Input Data:** Ensure your `skus.json` file is present in the root directory with the format:
    ```json
    {
      "skus": [
@@ -38,24 +38,53 @@ This is a TypeScript-based web scraper built using Playwright, designed to extra
      ]
    }
    ```
-3. Run the scraper using `tsx` (TypeScript executor) in a **new terminal tab**:
+2. **Execute the Scraper:** Run the scraper using `pnpm start` (which aliases to `tsx src/scraper.ts`):
    ```bash
-   pnpm tsx src/scraper.ts
+   pnpm start
    ```
+
+## Testing
+
+Run the included unit test suite to verify the extraction logic and worker pool orchestration:
+
+```bash
+pnpm test
+```
+
+To generate a coverage report:
+
+```bash
+pnpm coverage
+```
 
 ## Outputs
 
-- `product_data.csv`: Contains the successfully scraped data appended row by row.
-- `errors.log`: Contains information about any scraping failures or encountered CAPTCHAs.
+- `product_data.csv`: A CSV file containing the successfully scraped data appended row by row. (Generated automatically during execution).
+- `errors.log`: A log file containing detailed information about any scraping failures, encountered CAPTCHAs, or retry attempts. (Generated automatically during execution).
+
+## Deliverables Structure
+
+```text
+/project-root
+|-- /src
+|   |-- scraper.ts
+|   |-- utils.ts
+|   |-- scraper.test.ts   (Bonus: Unit tests)
+|   |-- utils.test.ts     (Bonus: Unit tests)
+|-- skus.json
+|-- package.json
+|-- tsconfig.json
+|-- README.md
+```
+
+_(Note: `product_data.csv` and `errors.log` are dynamically generated at runtime)._
 
 ## Assumptions made during development
 
-- **Local Execution:** It is assumed the script will be run locally by a human who can bypass complex visual CAPTCHAs if they appear in the visible debug browser window.
-- **Data Availability:** On certain products, the price might be hidden off-screen (e.g. "See price in cart" on Amazon), which the scraper assumes means the data is not publicly available without an authenticated session, returning 'N/A' or `null`.
-- **Browser State:** We assume the user is capable of launching a physical Chrome instance with debugging enabled to serve as the host for the Walmart scraping bypass strategy.
+- **Data Availability:** On certain e-commerce products, the price might be hidden off-screen (e.g., "See price in cart" on Amazon), which the scraper assumes means the data is not publicly available without an authenticated session, returning `null`.
+- **Operating Environment:** The tool runs on a system capable of launching native Chromium UI processes. It uses `headless: false` because many strict bot-protection systems instantly flag headless Chrome instances.
 
 ## Limitations of the solution
 
-- **Headless Detection / CAPTCHAs:** Both Amazon and Walmart employ strict anti-bot systems. Even with `puppeteer-extra-plugin-stealth`, headless browsers running from datacenters or cloud environments are frequently challenged with CAPTCHAs or blocked entirely. The scraper is built with basic handling to detect and log these blocks, but it does not bypass complex server-side fingerprinting or residential proxy requirements.
-- **Dynamic Selectors:** E-commerce sites frequently perform A/B testing on their DOM structures. The CSS selectors used for prices, titles, and descriptions may break or change depending on the region, session, or random testing variations from the target site. Note: fallback selectors are provided where possible.
-- **Walmart Concurrency Block:** The Walmart scraping strategy relies on hijacking a single, physical browser window to build up a human-like history via Google Search. Because of this, Walmart SKUs currently must be processed sequentially. Only Amazon SKUs are processed concurrently using `p-limit`.
+- **CAPTCHA Escalation:** Both Amazon and Walmart employ strict anti-bot systems. While this scraper implements numerous techniques (stealth scripts, staggered delays, human mouse movements, Google referrers) to bypass PerimeterX and Amazon blocks, aggressive scanning from the same IP address will eventually trigger CAPTCHAs that require manual intervention or residential proxies to solve.
+- **Dynamic Selectors:** E-commerce sites perform heavy A/B testing on their DOM structures. The CSS selectors used for prices, titles, and descriptions may change depending on the region or session. The script mitigates this using heavy reliance on fallback extraction points (like JSON-LD and Next.js internal data).

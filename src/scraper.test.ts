@@ -13,8 +13,10 @@ vi.mock("./utils", async (importOriginal) => {
     ...actual,
     createBrowser: vi.fn(),
     createContext: vi.fn(),
+    applyStealthScripts: vi.fn(),
     simulateHumanBehavior: vi.fn(),
     writeToCSV: vi.fn(),
+    logError: vi.fn(),
     sleep: vi.fn(), // Mock sleep to make tests instant
   };
 });
@@ -30,9 +32,12 @@ describe("Scraper", () => {
       const mockPage = {
         goto: vi.fn().mockResolvedValue(true),
         $: vi.fn().mockResolvedValue(null), // No CAPTCHA button
-        waitForSelector: vi.fn().mockRejectedValue(new Error("Timeout")), // Title doesn't load
-        $eval: vi.fn().mockRejectedValue(new Error("DOM Element not found")), // Price, title, etc missing
+        waitForSelector: vi.fn().mockRejectedValue(new Error("Timeout")), // Search box doesn't load
+        $eval: vi.fn().mockRejectedValue(new Error("DOM Element not found")),
         close: vi.fn().mockResolvedValue(true),
+        keyboard: { type: vi.fn(), press: vi.fn() },
+        url: vi.fn().mockReturnValue("https://www.amazon.com/"),
+        title: vi.fn().mockResolvedValue("Amazon"),
       };
 
       const mockContext = {
@@ -52,25 +57,16 @@ describe("Scraper", () => {
         "MISSING_SKU",
       );
 
-      // The function should catch the errors and return an object with null values, not crash
-      expect(result).not.toBeNull();
-      expect(result).toEqual({
-        sku: "MISSING_SKU",
-        source: "Amazon",
-        title: null,
-        description: null,
-        price: null,
-        rating: null,
-        reviews: null,
-      });
+      // The search-based flow throws when search box is not found, so result should be null
+      expect(result).toBeNull();
 
-      // Assert that it safely closed the context
-      expect(mockContext.close).toHaveBeenCalled();
+      // Assert that it safely closed the page
+      expect(mockPage.close).toHaveBeenCalled();
     });
   });
 
   describe("processAmazonConcurrent", () => {
-    it("should process Amazon SKUs concurrently respecting the limit", async () => {
+    it("should spawn the correct number of workers and process all SKUs", async () => {
       // Mock createBrowser to return a fake browser
       const mockBrowser = { close: vi.fn().mockResolvedValue(true) };
       vi.mocked(utils.createBrowser).mockResolvedValue(mockBrowser as any);
@@ -79,9 +75,19 @@ describe("Scraper", () => {
       const mockPage = {
         goto: vi.fn().mockResolvedValue(true),
         $: vi.fn().mockResolvedValue(null),
-        waitForSelector: vi.fn().mockResolvedValue(true),
+        waitForSelector: vi.fn().mockResolvedValue({
+          click: vi.fn().mockResolvedValue(true),
+          scrollIntoViewIfNeeded: vi.fn().mockResolvedValue(true),
+        }),
         $eval: vi.fn().mockResolvedValue("Mock Data"),
         close: vi.fn().mockResolvedValue(true),
+        keyboard: {
+          type: vi.fn().mockResolvedValue(true),
+          press: vi.fn().mockResolvedValue(true),
+        },
+        url: vi.fn().mockReturnValue("https://www.amazon.com/s?k=test"),
+        title: vi.fn().mockResolvedValue("Amazon.com"),
+        waitForNavigation: vi.fn().mockResolvedValue(true),
       };
       const mockContext = {
         newPage: vi.fn().mockResolvedValue(mockPage),
@@ -97,33 +103,21 @@ describe("Scraper", () => {
         { Type: "Amazon", SKU: "5" },
       ];
 
-      // Track how many active requests are running to verify concurrency limit
-      let activeRequests = 0;
-      let maxActiveRequests = 0;
-
-      // We will override createContext temporarily just to track concurrency
-      vi.mocked(utils.createContext).mockImplementation(async () => {
-        activeRequests++;
-        if (activeRequests > maxActiveRequests)
-          maxActiveRequests = activeRequests;
-
-        // Simulate some asynchronous work
-        await new Promise((resolve) => setTimeout(resolve, 50));
-
-        activeRequests--;
-        return mockContext as any;
-      });
-
       // Run concurrency with a limit of 2
       await processAmazonConcurrent(testSkus, 2);
+
+      // Worker pool should spawn exactly 2 workers (the concurrency limit)
+      expect(utils.createBrowser).toHaveBeenCalledTimes(2);
+
+      // Worker IDs should be offset by 100 (100, 101)
+      expect(utils.createBrowser).toHaveBeenCalledWith(false, undefined, 100);
+      expect(utils.createBrowser).toHaveBeenCalledWith(false, undefined, 101);
 
       // We had 5 SKUs, so writeToCSV should be called 5 times
       expect(utils.writeToCSV).toHaveBeenCalledTimes(5);
 
-      // Since our limit was 2, we should never have exceeded 2 active contexts at once
-      expect(maxActiveRequests).toBeLessThanOrEqual(2);
-      // But it should be greater than 1 since we had 5 items and delay, proving it was concurrent
-      expect(maxActiveRequests).toBeGreaterThan(1);
+      // Both browsers should be closed at the end
+      expect(mockBrowser.close).toHaveBeenCalledTimes(2);
     });
   });
 });

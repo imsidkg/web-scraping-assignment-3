@@ -1,0 +1,404 @@
+{
+  "skus": [
+    {
+      "Type": "Amazon",
+      "SKU": "B0014C0LSY"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0C2C9NHZW"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0C33CHG99"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0CHYBKQPM"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B09MG7535B"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0FW4934Q9"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0DRPCD2GZ"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B096F7NJ62"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0CJDTC6ZB"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B08FM6GZSY"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0014C0LSY"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0C2C9NHZW"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0C33CHG99"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0CHYBKQPM"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B09MG7535B"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0FW4934Q9"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0DRPCD2GZ"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B096F7NJ62"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0CJDTC6ZB"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B08FM6GZSY"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0014C0LSY"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0C2C9NHZW"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0C33CHG99"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0CHYBKQPM"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B09MG7535B"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0FW4934Q9"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0DRPCD2GZ"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B096F7NJ62"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0CJDTC6ZB"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B08FM6GZSY"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0014C0LSY"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0C2C9NHZW"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0C33CHG99"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0CHYBKQPM"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B09MG7535B"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0FW4934Q9"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0DRPCD2GZ"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B096F7NJ62"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0CJDTC6ZB"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B08FM6GZSY"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0014C0LSY"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0C2C9NHZW"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0C33CHG99"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0CHYBKQPM"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B09MG7535B"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0FW4934Q9"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0DRPCD2GZ"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B096F7NJ62"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B0CJDTC6ZB"
+    },
+    {
+      "Type": "Amazon",
+      "SKU": "B08FM6GZSY"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "16297972764"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "18208603585"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "18032722378"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "19186061898"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "19229951937"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "17971153448"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "17917714337"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "17763715657"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "17847106044"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "17593619676"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "16297972764"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "18208603585"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "18032722378"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "19186061898"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "19229951937"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "17971153448"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "17917714337"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "17763715657"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "17847106044"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "17593619676"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "16297972764"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "18208603585"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "18032722378"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "19186061898"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "19229951937"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "17971153448"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "17917714337"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "17763715657"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "17847106044"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "17593619676"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "16297972764"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "18208603585"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "18032722378"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "19186061898"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "19229951937"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "17971153448"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "17917714337"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "17763715657"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "17847106044"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "17593619676"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "16297972764"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "18208603585"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "18032722378"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "19186061898"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "19229951937"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "17971153448"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "17917714337"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "17763715657"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "17847106044"
+    },
+    {
+      "Type": "Walmart",
+      "SKU": "17593619676"
+    }
+  ]
+}
