@@ -6,7 +6,7 @@ This is a robust, TypeScript-based web scraper built using Playwright (via `patc
 
 - **Concurrent Execution:** Utilizes a custom worker-pool pattern to scrape multiple SKUs simultaneously.
 - **Bot Bypass Mechanisms:** Employs advanced human-behavior simulations (Bézier curve mouse movements, variable typing delays, scroll jitter) and fully automated clean Chrome persistent contexts to bypass protections like PerimeterX and Amazon CAPTCHAs.
-- **Automated Management:** Spawns and manages its own isolated browser instances on separate debugging ports, requiring zero manual browser setup.
+- **Automated Management:** Launches isolated persistent browser contexts with unique user-data directories, requiring zero manual browser setup.
 - **Fail-safes:** Includes auto-retry logic (`withRetry`) and fallback data extraction methods (JSON-LD, Next.js raw data) for maximum resilience.
 - **Unit Tested:** Contains unit tests powered by Vitest to ensure logic stability without network overhead.
 
@@ -22,9 +22,9 @@ This is a robust, TypeScript-based web scraper built using Playwright (via `patc
    ```bash
    pnpm install
    ```
-3. Install Playwright browsers (if not automatically installed):
+3. Install Patchright browsers (if not automatically installed):
    ```bash
-   pnpm exec playwright install chromium
+   pnpm exec patchright install chromium
    ```
 
 ## Usage
